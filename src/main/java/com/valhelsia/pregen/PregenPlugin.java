@@ -25,7 +25,7 @@ public final class PregenPlugin extends JavaPlugin {
         radius = saved.getInt("radius");
         next = saved.getLong("next");
         paused = true; // after a restart, an admin has to type /pregen continue
-        getServer().getScheduler().runTaskTimer(this, this::tick, 20L, 2L);
+        getServer().getScheduler().runTaskTimer(this, this::tick, 20L, 1L);
     }
 
     @Override
@@ -46,10 +46,10 @@ public final class PregenPlugin extends JavaPlugin {
         if (worldName == null || paused) return;
         World world = getServer().getWorld(worldName);
         if (world == null) return;
-        if (getServer().getAverageTickTime() > getConfig().getDouble("pause-above-mspt", 40)) return;
+        if (getServer().getAverageTickTime() > getConfig().getDouble("pause-above-mspt", 45)) return;
         if (getServer().getOnlinePlayers().size() > getConfig().getInt("pause-above-players", 5)) return;
 
-        int limit = Math.max(1, Math.min(4, getConfig().getInt("chunks-at-once", 2)));
+        int limit = Math.max(1, Math.min(8, getConfig().getInt("chunks-at-once", 6)));
         long side = radius * 2L + 1;
         while (busy < limit && next < total()) {
             int x = centreX - radius + (int) (next % side);
