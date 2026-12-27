@@ -1,0 +1,4 @@
+chunks-at-once: 2        # kept between 1 and 4
+pause-above-mspt: 40     # waits while the server is this busy (50 = lagging)
+pause-above-players: 5   # waits while more than this many players are online
+max-radius: 5000         # blocks
